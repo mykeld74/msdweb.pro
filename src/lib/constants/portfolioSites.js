@@ -10,6 +10,11 @@ const portfolioSites = [
     "image": "westwoodsCommunityChurch"
   },
   {
+    "name": "Innovation Roofing",
+    "url": "https://innovationroofingllc.com/",
+    "image": "innovationRoofing"
+  },
+  {
     "name": "Brenda Bennett Art",
     "url": "https://brendabennettart.com/",
     "image": "brendaBennettArt"
@@ -35,14 +40,24 @@ const portfolioSites = [
     "image": "kwdWoodworks"
   },
   {
-    "name": "Lakewood Christmas",
-    "url": "https://lakewoodchristmas.org",
-    "image": "lakewoodChristmas"
-  },
-  {
     "name": "Easter In Lakewood",
     "url": "https://easterinlakewood.com",
     "image": "easterInLakewood"
+  },
+  {
+    "name": "Hinesburg CMA Church",
+    "url": "https://hinesburgcma.org",
+    "image": "hinesburgCmaChurch"
+  },
+  {
+    "name": "Highland 417",
+    "url": "https://highland417.com/",
+    "image": "highland417"
+  },
+  {
+    "name": "Lakewood Christmas",
+    "url": "https://lakewoodchristmas.org",
+    "image": "lakewoodChristmas"
   }
 ];
 

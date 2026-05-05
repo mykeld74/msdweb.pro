@@ -39,6 +39,7 @@ async function captureScreenshots() {
 	const aspectRatio = 16 / 9;
 	const width = 1920;
 	const height = Math.round(width / aspectRatio);
+	const screenshotsDir = path.join(__dirname, 'src/lib/assets/portfolioScreenshots');
 
 	for (const site of portfolioSites) {
 		let context;
@@ -66,7 +67,7 @@ async function captureScreenshots() {
 
 			// Capture the viewport only (16:9 portion)
 			await page.screenshot({
-				path: `src/lib/assets/portfolioScreenshots/${imageName}.png`,
+				path: path.join(screenshotsDir, `${imageName}.png`),
 				fullPage: false
 			});
 
@@ -93,11 +94,13 @@ async function captureScreenshots() {
 export default portfolioSites;
 `;
 
-	await fs.writeFile('./src/lib/constants/portfolioSites.js', siteFileContent);
+	await fs.writeFile(path.join(__dirname, 'src/lib/constants/portfolioSites.js'), siteFileContent);
+
+	return updatedSites;
 }
 
 async function convertPNGtoWebP() {
-	const baseDir = './src/lib/assets/portfolioScreenshots';
+	const baseDir = path.join(__dirname, 'src/lib/assets/portfolioScreenshots');
 	try {
 		const files = await fs.readdir(baseDir);
 		const pngFiles = files.filter((file) => file.endsWith('.png'));
@@ -117,11 +120,35 @@ async function convertPNGtoWebP() {
 				.webp({ quality: 80 })
 				.toFile(outputPath);
 
-			await fs.unlink(inputPath);
+			try {
+				await fs.unlink(inputPath);
+			} catch (unlinkError) {
+				if (unlinkError.code !== 'ENOENT') {
+					throw unlinkError;
+				}
+			}
 		}
 	} catch (error) {
 		console.error('Error converting files:', error);
 	}
+}
+
+async function updateAssetsIndex(sites) {
+	const assetsIndexPath = path.join(__dirname, 'src/lib/assets/index.js');
+	const importLines = sites.map(
+		(site) => `import ${site.image} from './portfolioScreenshots/${site.image}.webp';`
+	);
+	const mapEntries = sites.map((site) => `\t${site.image}`);
+	const exportContent = `${importLines.join('\n')}
+
+const imageMap = {
+${mapEntries.join(',\n')}
+};
+
+export { imageMap };
+`;
+
+	await fs.writeFile(assetsIndexPath, exportContent);
 }
 
 async function main() {
@@ -132,10 +159,13 @@ async function main() {
 	await ensureDirectories();
 
 	console.log('Starting screenshot capture...');
-	await captureScreenshots();
+	const updatedSites = await captureScreenshots();
 
 	console.log('Starting WebP conversion...');
 	await convertPNGtoWebP();
+
+	console.log('Updating assets index...');
+	await updateAssetsIndex(updatedSites);
 
 	console.log('All operations completed!');
 }

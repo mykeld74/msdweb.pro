@@ -1,29 +1,6 @@
 <script>
 	import portfolioSites from '$lib/constants/portfolioSites';
-	import {
-		guardianGarageDoors,
-		westwoodsCommunityChurch,
-		brendaBennettArt,
-		helpingHandsPhlebotomy,
-		essentialStrides,
-		kwdWoodworks,
-		lakewoodChristmas,
-		easterInLakewood,
-		madeForAReason
-	} from '$lib/assets';
-
-	// Create a mapping of image names to their imported sources
-	const imageMap = {
-		guardianGarageDoors,
-		westwoodsCommunityChurch,
-		brendaBennettArt,
-		helpingHandsPhlebotomy,
-		essentialStrides,
-		kwdWoodworks,
-		lakewoodChristmas,
-		easterInLakewood,
-		madeForAReason
-	};
+	import { imageMap } from '$lib/assets';
 </script>
 
 <div class="portfolioContainer">
