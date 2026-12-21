@@ -1,71 +1,55 @@
-<script>
-	import { page } from '$app/stores';
-	import { onMount } from 'svelte';
-	import { fade } from 'svelte/transition';
-	// import Header from '$lib/components/Header.svelte';
-	import Logo from '$lib/components/Logo.svelte';
-	import Nav from '$lib/components/Nav.svelte';
-	import '$lib/css/reset.css';
-	import '$lib/css/styles.css';
-	let { data, children } = $props();
-	let isReady = $state(false);
-	let title = $state('MSD Web Pro');
-	let currentPage = $state('');
+<script lang="ts">
+	import '#lib/styles/reset.css';
+	import '#lib/styles/app.css';
+	import Nav from '#lib/components/Nav.svelte';
+	import Footer from '#lib/components/Footer.svelte';
+	import Ambient from '#lib/components/Ambient.svelte';
+	import { site } from '#lib/data/site';
+	import type { LayoutProps } from './$types';
 
-	$effect(() => {
-		isReady = false;
-		if (data?.pathname === '/') {
-			document.body.classList.add('home');
-		} else {
-			document.body.classList.remove('home');
-		}
-		isReady = true;
-	});
-	$effect(() => {
-		currentPage = data?.pathname;
-		if (data?.pathname === '/') {
-			title = 'MSD Web Pro';
-		} else {
-			title = `MSD Web Pro | ${currentPage
-				.replace('/', '')
-				.replace('-', ' ')
-				.replace(/\b\w/g, (char) => char.toUpperCase())}`;
-		}
-	});
+	let { children }: LayoutProps = $props();
+
+	const businessSchema = {
+		'@context': 'https://schema.org',
+		'@type': 'ProfessionalService',
+		name: site.name,
+		description: site.description,
+		email: `mailto:${site.email}`,
+		url: site.url,
+		founder: { '@type': 'Person', name: site.owner },
+		parentOrganization: { '@type': 'Organization', ...site.parent },
+		address: { '@type': 'PostalAddress', addressLocality: 'Lakewood', addressRegion: 'CO' }
+	};
+
+	// Split so the literal closing tag never appears in this file, which would
+	// otherwise terminate the script block early.
+	const businessSchemaTag =
+		'<script type="application/ld+json">' + JSON.stringify(businessSchema) + '</' + 'script>';
 </script>
 
 <svelte:head>
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link
-		href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-		rel="stylesheet"
-	/>
-	<title>{title}</title>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html businessSchemaTag}
 </svelte:head>
 
-{#if isReady}
-	<header>
-		<a href="/"><Logo logoWidth={200} /></a>
-		<Nav />
-	</header>
+<a class="skipLink" href="#main">Skip to content</a>
 
-	{#key data.pathname}
-		<div
-			in:fade={{ duration: 150, delay: 155 }}
-			out:fade={{ duration: 150 }}
-			class="contentWrapper"
-		>
-			{@render children?.()}
-		</div>
-	{/key}
-{/if}
+<Ambient />
+
+<div class="shell">
+	<Nav />
+	<main id="main">
+		{@render children()}
+	</main>
+	<Footer />
+</div>
 
 <style>
-	header {
-		padding: 1rem 2rem;
+	.shell {
+		position: relative;
+		z-index: 1;
 		display: flex;
-		justify-content: space-between;
-		align-items: center;
+		flex-direction: column;
+		min-height: 100svh;
 	}
 </style>

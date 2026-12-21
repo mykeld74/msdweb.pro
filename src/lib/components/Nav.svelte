@@ -1,241 +1,255 @@
-<script>
+<script lang="ts">
 	import { page } from '$app/state';
-	let innerWidth = $state(0);
-	let menuOpen = $state(false);
-	const isMobile = $derived(innerWidth < 600);
-	$effect(() => {
-		const mobileMenu = document.getElementById('mobileMenu');
-		if (mobileMenu instanceof HTMLElement) {
-			mobileMenu.addEventListener('toggle', (e) => {
-				menuOpen = mobileMenu.matches(':popover-open');
-			});
-		}
-	});
+	import { resolve } from '$app/paths';
+	import Logo from './Logo.svelte';
+	import { site } from '#lib/data/site';
 
-	const pages = [
-		{
-			label: 'Get Started',
-			href: '/get-started'
-		},
-		{
-			label: 'About Us',
-			href: '/about-us'
-		},
-		{
-			label: 'Contact Us',
-			href: '/contact-us'
-		},
-		{
-			label: 'Our Sites',
-			href: '/our-sites'
-		}
+	const navItems = [
+		{ label: 'Work', href: resolve('/work') },
+		{ label: 'Services', href: resolve('/services') },
+		{ label: 'About', href: resolve('/about') }
 	];
+
+	let menuOpen = $state(false);
+	let scrolled = $state(false);
+
 	const currentPath = $derived(page.url.pathname);
 
-	function closeMenu() {
-		const menu = document.getElementById('mobileMenu');
-		if (menu instanceof HTMLElement) {
-			menu.hidePopover();
-		}
+	function isActive(href: string) {
+		return currentPath === href || currentPath.startsWith(href + '/');
+	}
+
+	function onScroll() {
+		scrolled = window.scrollY > 16;
 	}
 </script>
 
-<svelte:window bind:innerWidth />
+<svelte:window on:scroll={onScroll} />
 
-{#if !isMobile}
-	<nav class="desktopNav">
-		<ul>
-			{#each pages as page}
-				<li class={page.href === currentPath ? 'active' : ''}>
-					<a href={page.href}>{page.label}</a>
-				</li>
-			{/each}
-		</ul>
-	</nav>
-{/if}
+<header class="header" class:scrolled data-open={menuOpen}>
+	<div class="bar wrap">
+		<a
+			class="brand"
+			href={resolve('/')}
+			aria-label="{site.name} — home"
+			onclick={() => (menuOpen = false)}
+		>
+			<Logo width={132} title="" />
+		</a>
 
-{#if isMobile}
-	<nav class="mobileNav">
-		<button class="hamburger" class:menuOpen popovertarget="mobileMenu" aria-label="Toggle menu">
-			<div class="line line1"></div>
-			<div class="line line2"></div>
-			<div class="line line3"></div>
+		<nav class="desktopNav" aria-label="Main">
+			<ul role="list">
+				{#each navItems as item (item.href)}
+					<li>
+						<a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+							{item.label}
+						</a>
+					</li>
+				{/each}
+			</ul>
+			<a class="btn btnPrimary navCta" href={resolve('/contact')}>Start a project</a>
+		</nav>
+
+		<button
+			class="menuToggle"
+			type="button"
+			aria-expanded={menuOpen}
+			aria-controls="mobileNav"
+			onclick={() => (menuOpen = !menuOpen)}
+		>
+			<span class="srOnly">{menuOpen ? 'Close menu' : 'Open menu'}</span>
+			<svg viewBox="0 0 24 24" aria-hidden="true" class="menuIcon">
+				{#if menuOpen}
+					<path d="M6 6l12 12M18 6L6 18" />
+				{:else}
+					<path d="M4 7h16M4 12h16M4 17h16" />
+				{/if}
+			</svg>
 		</button>
-	</nav>
-	<dialog class="mobileMenu" popover="auto" id="mobileMenu">
-		<ul>
-			{#each pages as page}
-				<li class={page.href === currentPath ? 'active' : ''}>
-					<a href={page.href} onclick={closeMenu}>{page.label}</a>
+	</div>
+
+	<nav id="mobileNav" class="mobileNav" aria-label="Main" hidden={!menuOpen}>
+		<ul role="list">
+			{#each navItems as item (item.href)}
+				<li>
+					<a
+						href={item.href}
+						aria-current={isActive(item.href) ? 'page' : undefined}
+						onclick={() => (menuOpen = false)}
+					>
+						{item.label}
+					</a>
 				</li>
 			{/each}
+			<li>
+				<a class="btn btnPrimary" href={resolve('/contact')} onclick={() => (menuOpen = false)}>
+					Start a project
+				</a>
+			</li>
 		</ul>
-	</dialog>
-{/if}
+	</nav>
+</header>
 
 <style>
-	.desktopNav ul {
+	.header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		background: color-mix(in oklab, var(--base900) 72%, transparent);
+		border-bottom: 1px solid transparent;
+		transition:
+			background-color 0.3s var(--ease),
+			border-color 0.3s var(--ease),
+			backdrop-filter 0.3s var(--ease);
+	}
+
+	@supports (backdrop-filter: blur(1px)) {
+		.header {
+			backdrop-filter: blur(14px) saturate(140%);
+		}
+	}
+
+	.header.scrolled,
+	.header[data-open='true'] {
+		background: color-mix(in oklab, var(--base900) 92%, transparent);
+		border-bottom-color: var(--border);
+	}
+
+	.bar {
 		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 4.5rem;
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+		text-decoration: none;
+		color: var(--text);
+		transition: color 0.25s var(--ease);
+	}
+
+	.brand:hover {
+		color: var(--accentStrong);
+	}
+
+	.desktopNav {
+		display: none;
+		align-items: center;
 		gap: 2rem;
 	}
 
-	.desktopNav ul li {
+	.desktopNav ul {
+		display: flex;
+		align-items: center;
+		gap: 1.75rem;
+		margin: 0;
+		padding: 0;
 		list-style: none;
-		font-size: 1.2rem;
-		color: #cdcdcd;
+	}
+
+	.desktopNav a:not(.navCta) {
 		position: relative;
-		transition: scale 0.3s ease;
-		&:hover {
-			scale: 1.1;
-		}
-		&:after {
-			content: '';
-			display: block;
-			width: 0;
-			height: 2px;
-		}
-		&.active {
-			color: var(--color2);
-			&:after {
-				content: '';
-				display: block;
-				width: 100%;
-				height: 2px;
-				background-color: var(--color2);
-				transition: width 0.3s ease;
-			}
-		}
+		font-size: var(--stepSm);
+		font-weight: 500;
+		color: var(--textMuted);
+		text-decoration: none;
+		padding-block: 0.4rem;
+		transition: color 0.25s var(--ease);
 	}
-	ul {
+
+	.desktopNav a:not(.navCta)::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		bottom: 0;
+		height: 1px;
+		background: var(--accent);
+		scale: 0 1;
+		transform-origin: left;
+		transition: scale 0.3s var(--ease);
+	}
+
+	.desktopNav a:not(.navCta):hover,
+	.desktopNav a[aria-current='page'] {
+		color: var(--text);
+	}
+
+	.desktopNav a:not(.navCta):hover::after,
+	.desktopNav a[aria-current='page']::after {
+		scale: 1 1;
+	}
+
+	.navCta {
+		padding: 0.65em 1.25em;
+	}
+
+	/* --- mobile ---------------------------------------------------------- */
+
+	.menuToggle {
+		display: inline-grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		background: transparent;
+		border: 1px solid var(--border);
+		border-radius: var(--radiusSm);
+		cursor: pointer;
+	}
+
+	.menuIcon {
+		width: 1.25rem;
+		height: 1.25rem;
+		fill: none;
+		stroke: var(--text);
+		stroke-width: 1.75;
+		stroke-linecap: round;
+	}
+
+	.mobileNav {
+		border-top: 1px solid var(--border);
+		padding: 1rem var(--gutter) 1.75rem;
+	}
+
+	.mobileNav ul {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		margin: 0;
+		padding: 0;
 		list-style: none;
 	}
 
-	nav ul li a {
+	.mobileNav a:not(.btn) {
+		display: block;
+		padding: 0.85rem 0.25rem;
+		font-family: var(--fontDisplay);
+		font-size: 1.35rem;
+		color: var(--textMuted);
 		text-decoration: none;
-		color: inherit;
+		border-bottom: 1px solid var(--border);
 	}
 
-	.hamburger {
-		width: 24px;
-		height: 24px;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		transition: transform 0.3s ease;
-	}
-	button {
-		background: none;
-		border: none;
-		padding: 0;
-		margin: 0;
-		cursor: pointer;
+	.mobileNav a[aria-current='page'] {
+		color: var(--accentStrong);
 	}
 
-	.line {
+	.mobileNav .btn {
+		margin-top: 1.25rem;
 		width: 100%;
-		height: 2px;
-		background-color: #fff;
-		transition: all 0.3s ease;
 	}
 
-	.menuOpen {
-		.line1 {
-			transform: rotate(45deg) translate(6px, 7px);
+	@media (min-width: 52rem) {
+		.desktopNav {
+			display: flex;
 		}
 
-		.line2 {
-			opacity: 0;
+		.menuToggle,
+		.mobileNav {
+			display: none;
 		}
-
-		.line3 {
-			transform: rotate(-45deg) translate(8px, -10px);
-		}
-	}
-
-	.mobileMenu {
-		transition:
-			scale 0.5s ease,
-			opacity 0.5s ease,
-			display 0.5s ease;
-		opacity: 0;
-		scale: 0.5;
-		border: none;
-		padding: 2rem;
-		background-color: rgba(0, 0, 0, 0.85);
-		border-radius: 1rem;
-		transition-behavior: allow-discrete;
-		@starting-style {
-			opacity: 1;
-			scale: 1;
-		}
-		ul {
-			margin: 0;
-			padding: 0;
-		}
-		li {
-			width: 100%;
-			text-align: center;
-			padding: 1rem 0;
-			border-bottom: 1px solid #333;
-			font-size: 2rem;
-			color: var(--color2);
-			a {
-				color: inherit;
-				text-decoration: none;
-			}
-		}
-	}
-
-	.mobileMenu:popover-open {
-		border: none;
-		padding: 2rem;
-		background-color: rgba(0, 0, 0, 0.85);
-		border-radius: 1rem;
-		overflow: auto;
-		width: fit-content;
-		opacity: 1;
-		scale: 1;
-
-		transition-behavior: allow-discrete;
-		@starting-style {
-			opacity: 0;
-			scale: 0.5;
-		}
-
-		ul {
-			margin: 0;
-			padding: 0;
-		}
-		li {
-			width: 100%;
-			text-align: center;
-			padding: 1rem 0;
-			border-bottom: 1px solid #333;
-			font-size: 2rem;
-			color: var(--color2);
-			a {
-				color: inherit;
-				text-decoration: none;
-			}
-		}
-		&::backdrop {
-			background-color: rgba(0, 0, 0, 0.5);
-		}
-	}
-
-	.hamburger {
-		width: 24px;
-		height: 24px;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		transition: transform 0.3s ease;
-	}
-	button {
-		background: none;
-		border: none;
-		padding: 0;
-		margin: 0;
-		cursor: pointer;
 	}
 </style>

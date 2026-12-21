@@ -1,0 +1,425 @@
+/* ==========================================================================
+   MSD Web Pros — design tokens & global styles
+   ========================================================================== */
+
+:root {
+	/* --- brand palette ------------------------------------------------- */
+	/* Deep navy base, from the original MSD --deepBlue. */
+	--base900: #0b0e17;
+	--base800: #111626;
+	--base700: #182033;
+	--base600: #202a42;
+	--base500: #2e3a58;
+
+	/* Cyan accent ramp, from the original oklch(80% 0.4 222). */
+	--brand700: #10455c;
+	--brand500: #0f9cc4;
+	--brand400: #22c3ee;
+	--brand300: #7bdcf7;
+
+	/* Violet, from the original oklch(35% 0.5 313). */
+	--violet400: #c06cf0;
+	--violet300: #dba6fa;
+
+	/* --- semantic ------------------------------------------------------ */
+	--bg: var(--base900);
+	--bgElevated: var(--base800);
+	--surface: color-mix(in oklab, var(--base700) 86%, transparent);
+	--surfaceHover: color-mix(in oklab, var(--base600) 90%, transparent);
+	--border: color-mix(in oklab, white 10%, transparent);
+	--borderStrong: color-mix(in oklab, white 18%, transparent);
+
+	--text: #eef1f6;
+	--textMuted: #a9b1c0;
+	--textFaint: #78808f;
+
+	--accent: var(--brand400);
+	--accentStrong: var(--brand300);
+	--accentDim: var(--brand700);
+	--warm: var(--violet400);
+
+	--focusRing: var(--brand300);
+
+	/* --- type ---------------------------------------------------------- */
+	--fontDisplay: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+	--fontBody: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--fontMono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+
+	/* Fluid type scale (clamped, 360px → 1400px viewports) */
+	--stepHero: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
+	--step4: clamp(2.1rem, 1.5rem + 2.8vw, 3.5rem);
+	--step3: clamp(1.65rem, 1.35rem + 1.5vw, 2.4rem);
+	--step2: clamp(1.3rem, 1.18rem + 0.6vw, 1.6rem);
+	--step1: clamp(1.075rem, 1.03rem + 0.22vw, 1.2rem);
+	--step0: 1rem;
+	--stepSm: 0.9375rem;
+	--stepXs: 0.8125rem;
+
+	/* --- space & shape -------------------------------------------------- */
+	--sectionPad: clamp(4rem, 2rem + 7vw, 8rem);
+	--gutter: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+	--maxWidth: 76rem;
+	--maxText: 42rem;
+
+	--radiusSm: 0.5rem;
+	--radius: 0.875rem;
+	--radiusLg: 1.25rem;
+	--radiusPill: 999rem;
+
+	--shadowSm: 0 1px 2px rgb(0 0 0 / 0.4);
+	--shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+	--shadowLg: 0 30px 60px -24px rgb(0 0 0 / 0.75);
+
+	--ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+	/* Logo svg color hooks (the mark is drawn with currentColor) */
+	--logoColor: currentColor;
+}
+
+html {
+	background: var(--bg);
+	color-scheme: dark;
+}
+
+body {
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--fontBody);
+	font-size: var(--step1);
+	line-height: 1.65;
+	font-synthesis-weight: none;
+	overflow-x: hidden;
+}
+
+/* --- shared primitives ------------------------------------------------- */
+
+.wrap {
+	width: 100%;
+	max-width: var(--maxWidth);
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+.section {
+	padding-block: var(--sectionPad);
+}
+
+.prose {
+	max-width: var(--maxText);
+}
+
+.prose p + p {
+	margin-top: 1.1em;
+}
+
+/* Headings get the display face everywhere */
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--fontDisplay);
+	font-weight: 600;
+	line-height: 1.08;
+}
+
+h1 {
+	font-size: var(--step4);
+}
+
+h2 {
+	font-size: var(--step3);
+}
+
+h3 {
+	font-size: var(--step2);
+}
+
+/* Small uppercase label used above section headings */
+.eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6ch;
+	font-family: var(--fontMono);
+	font-size: var(--stepXs);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--accent);
+	margin-bottom: 1rem;
+}
+
+.eyebrow::before {
+	content: '';
+	width: 1.75rem;
+	height: 1px;
+	background: currentColor;
+	opacity: 0.7;
+}
+
+.lead {
+	font-size: var(--step2);
+	line-height: 1.5;
+	color: var(--textMuted);
+}
+
+/* --- links ------------------------------------------------------------- */
+
+a {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+	outline: 2px solid var(--focusRing);
+	outline-offset: 3px;
+	border-radius: var(--radiusSm);
+}
+
+/* --- buttons ----------------------------------------------------------- */
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	padding: 0.8em 1.5em;
+	border: 1px solid transparent;
+	border-radius: var(--radiusPill);
+	font-family: var(--fontBody);
+	font-size: var(--stepSm);
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color 0.25s var(--ease),
+		border-color 0.25s var(--ease),
+		color 0.25s var(--ease),
+		transform 0.25s var(--ease),
+		box-shadow 0.25s var(--ease);
+}
+
+.btn:hover {
+	transform: translateY(-2px);
+}
+
+.btn:active {
+	transform: translateY(0);
+}
+
+.btnPrimary {
+	background: linear-gradient(135deg, var(--brand400), var(--brand500));
+	color: #06131a;
+	box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--brand400) 70%, transparent);
+}
+
+.btnPrimary:hover {
+	background: linear-gradient(135deg, var(--brand300), var(--brand400));
+	box-shadow: 0 14px 32px -10px color-mix(in oklab, var(--brand400) 80%, transparent);
+}
+
+.btnGhost {
+	background: transparent;
+	border-color: var(--borderStrong);
+	color: var(--text);
+}
+
+.btnGhost:hover {
+	border-color: var(--accent);
+	color: var(--accentStrong);
+	background: color-mix(in oklab, var(--brand700) 22%, transparent);
+}
+
+/* --- cards ------------------------------------------------------------- */
+
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radiusLg);
+	box-shadow: var(--shadow);
+}
+
+/* --- utilities --------------------------------------------------------- */
+
+.srOnly {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skipLink {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	translate: -50% -120%;
+	z-index: 100;
+	padding: 0.75rem 1.25rem;
+	background: var(--accentStrong);
+	color: #06131a;
+	font-weight: 600;
+	border-radius: 0 0 var(--radius) var(--radius);
+	text-decoration: none;
+	transition: translate 0.2s var(--ease);
+}
+
+.skipLink:focus-visible {
+	translate: -50% 0;
+}
+
+::selection {
+	background: color-mix(in oklab, var(--brand400) 45%, transparent);
+	color: #fff;
+}
+
+/* ==========================================================================
+   Scroll-driven animation
+   --------------------------------------------------------------------------
+   Native CSS scroll timelines: no JavaScript, no scroll listeners, and the
+   work happens off the main thread.
+
+   Everything is wrapped in @supports so browsers without scroll timelines
+   (Firefox today) render the page static and complete rather than running
+   these as ordinary load-time animations — which would fire every element
+   at once, including ones far below the fold.
+
+   prefers-reduced-motion is honoured by the global rule in reset.css, which
+   collapses all animation; the @media here keeps it explicit at the source.
+   ========================================================================== */
+
+@keyframes reveal {
+	from {
+		opacity: 0;
+		/* Starts below its resting place so there is real travel to watch as it
+		   fades in. Per-grid override via --revealShift. */
+		translate: 0 var(--revealShift, 100px);
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
+/* Drifts an element slowly against the scroll direction. */
+@keyframes driftUp {
+	to {
+		translate: 0 -2.5rem;
+	}
+}
+
+/* Pans an image through its frame as the card crosses the viewport. */
+@keyframes panThrough {
+	from {
+		translate: 0 -2.5%;
+	}
+	to {
+		translate: 0 2.5%;
+	}
+}
+
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		/* Fade and rise as the element travels up the viewport.
+		   The `cover` end value maps to where on screen it finishes: cover
+		   progress runs across (viewport height + element height), so with a
+		   900px viewport and a ~580px card, cover 42% lands the finish around
+		   a third of the way up. Higher = finishes further up; past ~65% it
+		   finishes after the card has left the top. */
+		.reveal {
+			animation-name: reveal;
+			/* `auto` maps the animation across the timeline range. A finite
+			   duration would finish it in that many milliseconds and snap
+			   straight to the end state. */
+			animation-duration: auto;
+			/* Linear, deliberately. The scroll position IS the playhead, so an
+			   ease-out front-loads the whole movement into the first moments
+			   and leaves a long invisible tail — it reads as finishing early
+			   however far the range is extended. */
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: view();
+			animation-range: entry 10% cover 42%;
+		}
+
+		/* Cascade across a row: each column starts a little later.
+		   The nth-child pattern MUST match the grid's real column count. A 3n
+		   pattern on a 2-column grid staggers diagonally, which puts the
+		   second row in the order (late, early) — the last card animating
+		   before the one beside it. So the 3-column cascade is opt-in via
+		   .revealRow3 rather than applied to every .revealRow at a width. */
+		.revealRow > *:nth-child(2n) .reveal,
+		.revealRow > *:nth-child(2n).reveal {
+			animation-range: entry 16% cover 49%;
+		}
+
+		/* Only for grids that genuinely become 3 columns at this width. */
+		@media (min-width: 68rem) {
+			.revealRow3 > *:nth-child(3n + 1) .reveal,
+			.revealRow3 > *:nth-child(3n + 1).reveal {
+				animation-range: entry 5% cover 34%;
+			}
+
+			.revealRow3 > *:nth-child(3n + 2) .reveal,
+			.revealRow3 > *:nth-child(3n + 2).reveal {
+				animation-range: entry 26% cover 42%;
+			}
+
+			.revealRow3 > *:nth-child(3n + 3) .reveal,
+			.revealRow3 > *:nth-child(3n + 3).reveal {
+				animation-range: entry 47% cover 50%;
+			}
+		}
+
+		/* A grid sitting near the top of the page: its first row is already on
+		   screen at load, so render it settled and let the rows below animate.
+		   The count tracks the column count at each breakpoint. */
+		.revealFirstRowStatic > *:nth-child(-n + 1) .reveal,
+		.revealFirstRowStatic > *:nth-child(-n + 1).reveal {
+			animation: none;
+			opacity: 1;
+			translate: none;
+		}
+
+		@media (min-width: 46rem) {
+			.revealFirstRowStatic > *:nth-child(-n + 2) .reveal,
+			.revealFirstRowStatic > *:nth-child(-n + 2).reveal {
+				animation: none;
+				opacity: 1;
+				translate: none;
+			}
+		}
+
+		@media (min-width: 68rem) {
+			.revealFirstRowStatic > *:nth-child(-n + 3) .reveal,
+			.revealFirstRowStatic > *:nth-child(-n + 3).reveal {
+				animation: none;
+				opacity: 1;
+				translate: none;
+			}
+		}
+
+		/* Slow drift, tied to page scroll rather than the element's own entry. */
+		.drift {
+			animation-name: driftUp;
+			animation-duration: auto;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: scroll(root block);
+			animation-range: 0 70vh;
+		}
+
+		/* Image parallax inside a fixed frame. */
+		.panFrame img {
+			animation-name: panThrough;
+			animation-duration: auto;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: view();
+			animation-range: cover 0% cover 100%;
+		}
+	}
+}

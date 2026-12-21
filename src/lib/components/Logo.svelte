@@ -1,9 +1,16 @@
-<script>
-	let { logoWidth = 200 } = $props();
+<script lang="ts">
+	let { width = 140, title = 'MSD Web Pros' }: { width?: number; title?: string } = $props();
 </script>
 
-<div class="logoWrapper" style="--logoWidth: {logoWidth}px">
-	<svg viewBox="0 0 1533 623" fill="none" xmlns="http://www.w3.org/2000/svg">
+<span class="logo" style="--logoWidth:{width}px">
+	<svg
+		role={title ? 'img' : undefined}
+		aria-label={title || undefined}
+		aria-hidden={title ? undefined : 'true'}
+		viewBox="0 0 1533 623"
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+	>
 		<path
 			fill-rule="evenodd"
 			clip-rule="evenodd"
@@ -19,23 +26,18 @@
 			class="pros"
 		/>
 	</svg>
-</div>
+</span>
 
 <style>
-	.logoWrapper {
-		width: var(--logoWidth, 200px);
-		svg {
-			width: 100%;
-			height: 100%;
-		}
+	.logo {
+		display: block;
+		width: var(--logoWidth);
+		max-width: 100%;
 	}
-	.icon {
-		fill: var(--iconColor, #ffffff);
-	}
-	.pros {
-		fill: var(--prosColor, #ffffff);
-	}
-	.msdWeb {
-		fill: var(--msdWebColor, #ffffff);
+
+	svg {
+		width: 100%;
+		height: auto;
+		fill: currentColor;
 	}
 </style>
