@@ -5,8 +5,8 @@
 </script>
 
 <Seo
-	title="Services"
-	description="Custom websites, editable content, rebuilds and rescues, forms and checkout — what MSD Web Pros does and how we work."
+	title="Website Design & Rebuild Services"
+	description="Custom website design, editable content with Sanity, rebuilds of slow or broken sites, booking forms and Stripe checkout. See our services and process."
 />
 
 <section class="pageHead">

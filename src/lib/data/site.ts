@@ -5,7 +5,7 @@ export const site = {
 	email: 'mike@bigbearded.dev',
 	tagline: 'Fast, custom-built websites for people who need one that actually works.',
 	description:
-		'MSD Web Pros builds fast, accessible, custom websites for small businesses, churches and nonprofits. Based in Denver, Colorado.',
+		'Custom web design and development in Denver for small businesses, churches and nonprofits. Fast, accessible websites built from scratch.',
 	location: 'Denver, Colorado',
 	since: 2012,
 	/**

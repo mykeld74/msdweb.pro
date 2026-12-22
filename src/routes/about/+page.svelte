@@ -6,8 +6,8 @@
 </script>
 
 <Seo
-	title="About"
-	description="MSD Web Pros is a web design and development studio in Denver, Colorado, building custom sites for small businesses, churches and nonprofits."
+	title="About Our Denver Web Design Studio"
+	description="Meet MSD Web Pros, a small Denver web design studio led by Mike Daugherty, a front-end developer since 2012. We build custom sites and stay after launch."
 />
 
 <section class="pageHead">

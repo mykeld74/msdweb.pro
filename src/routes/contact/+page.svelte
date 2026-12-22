@@ -62,8 +62,8 @@
 </script>
 
 <Seo
-	title="Contact"
-	description="Start a project with MSD Web Pros — tell us about your business and what your website needs to do."
+	title="Contact Us for a Website Quote"
+	description="Tell us about your business and what your website needs to do. MSD Web Pros in Denver gives you a straight answer on scope, timeline and cost."
 />
 
 <section class="pageHead">

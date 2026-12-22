@@ -6,8 +6,8 @@
 </script>
 
 <Seo
-	title="Work"
-	description="Live client websites built by MSD Web Pros — small businesses, churches, nonprofits and events, built in SvelteKit, Sanity and Stripe."
+	title="Web Design Portfolio: Live Client Sites"
+	description="See live websites by MSD Web Pros for churches, roofers, home services, artists, farms and nonprofits, built with tools like SvelteKit, Sanity and Stripe."
 />
 
 <section class="pageHead">
