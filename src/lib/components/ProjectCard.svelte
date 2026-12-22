@@ -38,6 +38,7 @@
 
 	.shot {
 		display: block;
+		text-decoration: none;
 		margin-bottom: 0.75rem;
 		transition: translate 0.35s var(--ease);
 	}

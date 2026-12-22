@@ -8,9 +8,9 @@
 	color-scheme: light dark;
 
 	/* --- palette: paper or charcoal, ink, one bold blue ----------------- */
-	--blue: #2f46e8;
-	--blueDark: #1f30b8;
-	--blueTint: light-dark(#eef0ff, #24264a);
+	--blue: light-dark(#2f46e8, #1a6fd4);
+	--blueDark: light-dark(#1f30b8, #155aad);
+	--blueTint: light-dark(#eef0ff, #132b47);
 	--ink: light-dark(#11142b, #f2f2f5);
 
 	/* --- semantic ------------------------------------------------------ */
@@ -24,8 +24,9 @@
 	--textMuted: light-dark(#4b506b, #bbbbc6);
 	--textFaint: light-dark(#666b86, #9797a5);
 
-	--accent: light-dark(var(--blue), #98a5ff);
-	--accentStrong: light-dark(var(--blueDark), #b7c0ff);
+	--accent: light-dark(var(--blue), #62b0ff);
+	--accentStrong: light-dark(var(--blueDark), #9dceff);
+	--onAccent: light-dark(#ffffff, #0b1a2c);
 	--danger: light-dark(#b4232f, #ff8f98);
 	--focusRing: var(--accent);
 
@@ -118,16 +119,24 @@ h3 {
 	font-size: var(--step2);
 }
 
-/* Short label above section headings */
+/* Short label above section headings: plain text over a small accent bar */
 .eyebrow {
-	display: inline-block;
-	padding: 0.3em 0.7em;
-	border-radius: var(--radiusSm);
-	background: var(--blueTint);
-	color: var(--accentStrong);
-	font-size: var(--stepXs);
-	font-weight: 600;
-	margin-bottom: 1rem;
+	font-size: var(--step2);
+	font-weight: 700;
+	color: var(--accent);
+	margin-bottom: 1.25rem;
+}
+
+.eyebrow::after {
+	content: '';
+	display: block;
+	width: 3.5rem;
+	height: 4px;
+	margin-top: 0.6rem;
+	/* centered headers set --barInset to auto */
+	margin-inline: var(--barInset, 0) auto;
+	border-radius: 3px;
+	background: currentColor;
 }
 
 .lead {
@@ -173,12 +182,12 @@ a {
 }
 
 .btnPrimary {
-	background: var(--blue);
-	color: #fff;
+	background: var(--accent);
+	color: var(--onAccent);
 }
 
 .btnPrimary:hover {
-	background: var(--blueDark);
+	background: var(--accentStrong);
 	translate: 0 -2px;
 	box-shadow: 0 12px 24px -12px var(--blue);
 }
@@ -219,6 +228,7 @@ a {
 	padding-block: clamp(3rem, 1.5rem + 5vw, 6rem);
 	background: var(--bgAlt);
 	text-align: center;
+	--barInset: auto;
 }
 
 .pageHead h1 {

@@ -55,7 +55,7 @@
 		color: #fff;
 		--textMuted: #c3c6dc;
 		--textFaint: #9498b5;
-		--accentStrong: #aab4ff;
+		--accentStrong: light-dark(#aab4ff, #9dceff);
 		--border: rgb(255 255 255 / 0.14);
 		--focusRing: #fff;
 		padding-top: clamp(3rem, 1.5rem + 4vw, 5rem);

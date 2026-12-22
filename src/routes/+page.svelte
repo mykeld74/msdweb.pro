@@ -118,6 +118,7 @@
 	.heroCopy {
 		padding-block: clamp(3rem, 1rem + 7vw, 6.5rem) clamp(2rem, 1rem + 4vw, 4rem);
 		text-align: center;
+		--barInset: auto;
 	}
 
 	h1 {

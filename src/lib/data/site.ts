@@ -13,7 +13,7 @@ export const site = {
 	 * shown in the hero. Stated as a floor rather than an exact figure.
 	 */
 	longestClient: '10+ years',
-	parent: { name: 'Big Bearded Dev', url: 'https://bigbearded.dev' }
+	parent: { name: 'Big Bearded Dev, LLC', url: 'https://bigbearded.dev' }
 } as const;
 
 /** Years shipping front-end work, derived so it never goes stale. */

@@ -19,7 +19,7 @@
 <style>
 	.band {
 		padding-block: var(--sectionPad);
-		background: var(--blue);
+		background: light-dark(var(--blue), #132b47);
 		color: #fff;
 		text-align: center;
 	}
@@ -45,8 +45,8 @@
 	}
 
 	.solid {
-		background: #fff;
-		color: var(--blueDark);
+		background: light-dark(#fff, #62b0ff);
+		color: light-dark(var(--blueDark), #0b1a2c);
 	}
 
 	.outline {
