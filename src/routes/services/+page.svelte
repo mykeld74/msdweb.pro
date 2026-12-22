@@ -1,8 +1,7 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import Seo from '#lib/components/Seo.svelte';
 	import { services, processSteps } from '#lib/data/services';
-	import { site } from '#lib/data/site';
+	import CtaBand from '#lib/components/CtaBand.svelte';
 </script>
 
 <Seo
@@ -10,11 +9,11 @@
 	description="Custom websites, editable content, rebuilds and rescues, forms and checkout — what MSD Web Pros does and how we work."
 />
 
-<section class="section pageHead">
+<section class="pageHead">
 	<div class="wrap">
 		<p class="eyebrow">Services</p>
 		<h1>What we do, and how we work</h1>
-		<p class="lead prose">
+		<p class="lead">
 			We're a small studio, which means you talk to the person doing the work. No account manager
 			relaying messages. That keeps things fast and honest, and it means we take on work we can
 			actually do well.
@@ -121,45 +120,18 @@
 	</div>
 </section>
 
-<section class="section">
-	<div class="wrap">
-		<div class="card ctaCard">
-			<div>
-				<h2>Let's talk about your project</h2>
-				<p class="lead">
-					A short description of your business and what you need is enough to start. No obligation,
-					no sales sequence.
-				</p>
-			</div>
-			<div class="ctaActions">
-				<a class="btn btnPrimary" href={resolve('/contact')}>Get in touch</a>
-				<a class="btn btnGhost" href="mailto:{site.email}" rel="external">Email us</a>
-			</div>
-		</div>
-	</div>
-</section>
+<CtaBand
+	title="Let's talk about your project"
+	text="A short description of your business and what you need is enough to start. No obligation, no sales sequence."
+/>
 
 <style>
-	.pageHead {
-		padding-block: clamp(3rem, 1.5rem + 5vw, 5.5rem) 0;
-	}
-
-	.pageHead h1 {
-		font-size: var(--step4);
-		margin-bottom: 1.25rem;
-	}
-
 	.sectionHead {
 		margin-bottom: clamp(2rem, 1rem + 3vw, 3.5rem);
 	}
 
 	.sectionHead .lead {
 		margin-top: 1rem;
-	}
-
-	.altSection {
-		background: color-mix(in oklab, var(--base800) 55%, transparent);
-		border-block: 1px solid var(--border);
 	}
 
 	/* --- service rows ----------------------------------------------------- */
@@ -182,9 +154,7 @@
 	}
 
 	.rowNum {
-		font-family: var(--fontMono);
 		font-size: var(--stepXs);
-		letter-spacing: 0.16em;
 		color: var(--accent);
 		padding-top: 0.4em;
 	}
@@ -258,9 +228,7 @@
 
 	.stepNum {
 		display: block;
-		font-family: var(--fontMono);
 		font-size: var(--stepXs);
-		letter-spacing: 0.16em;
 		color: var(--accent);
 		margin-bottom: 1rem;
 	}
@@ -309,7 +277,6 @@
 
 	.faq summary::after {
 		content: '+';
-		font-family: var(--fontMono);
 		font-size: 1.25rem;
 		color: var(--accent);
 		flex-shrink: 0;
@@ -338,35 +305,4 @@
 	}
 
 	/* --- cta -------------------------------------------------------------- */
-	.ctaCard {
-		display: grid;
-		gap: 2rem;
-		padding: clamp(2rem, 1.25rem + 3vw, 3.5rem);
-		background:
-			radial-gradient(
-				120% 140% at 0% 0%,
-				color-mix(in oklab, var(--brand700) 45%, transparent),
-				transparent 60%
-			),
-			var(--surface);
-	}
-
-	.ctaCard .lead {
-		margin-top: 1rem;
-		max-width: 48ch;
-	}
-
-	.ctaActions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		align-content: center;
-	}
-
-	@media (min-width: 54rem) {
-		.ctaCard {
-			grid-template-columns: 1.4fr auto;
-			align-items: center;
-		}
-	}
 </style>

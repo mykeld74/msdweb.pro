@@ -47,9 +47,7 @@
 	}
 
 	.code {
-		font-family: var(--fontMono);
 		font-size: var(--stepXs);
-		letter-spacing: 0.2em;
 		color: var(--accent);
 		margin-bottom: 1rem;
 	}

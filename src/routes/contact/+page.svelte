@@ -66,11 +66,11 @@
 	description="Start a project with MSD Web Pros — tell us about your business and what your website needs to do."
 />
 
-<section class="section pageHead">
+<section class="pageHead">
 	<div class="wrap">
 		<p class="eyebrow">Contact</p>
 		<h1>Let's talk about your project</h1>
-		<p class="lead prose">
+		<p class="lead">
 			Tell us what your business does and what you need the site to accomplish. We read every
 			message and we'll get back to you — including when we're not the right fit.
 		</p>
@@ -224,17 +224,8 @@
 </section>
 
 <style>
-	.pageHead {
-		padding-block: clamp(3rem, 1.5rem + 5vw, 5.5rem) 0;
-	}
-
-	.pageHead h1 {
-		font-size: var(--step4);
-		margin-bottom: 1.25rem;
-	}
-
 	.formSection {
-		padding-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+		padding-top: clamp(3rem, 1.5rem + 4vw, 5rem);
 	}
 
 	.contactGrid {
@@ -282,7 +273,7 @@
 	textarea {
 		width: 100%;
 		padding: 0.75rem 0.9rem;
-		background: color-mix(in oklab, var(--base900) 70%, transparent);
+		background: var(--bg);
 		border: 1px solid var(--border);
 		border-radius: var(--radiusSm);
 		color: var(--text);
@@ -316,12 +307,12 @@
 	}
 
 	[aria-invalid='true'] {
-		border-color: var(--violet400);
+		border-color: var(--danger);
 	}
 
 	.fieldError {
 		font-size: var(--stepXs);
-		color: var(--violet300);
+		color: var(--danger);
 	}
 
 	.honeypot {
@@ -371,17 +362,11 @@
 
 	.noticeGood {
 		border-color: color-mix(in oklab, var(--accent) 45%, transparent);
-		background:
-			radial-gradient(
-				120% 140% at 0% 0%,
-				color-mix(in oklab, var(--brand700) 45%, transparent),
-				transparent 60%
-			),
-			var(--surface);
+		background: var(--blueTint);
 	}
 
 	.noticeBad {
-		border-color: color-mix(in oklab, var(--violet400) 55%, transparent);
+		border-color: color-mix(in oklab, var(--danger) 55%, transparent);
 		margin-bottom: 1.25rem;
 	}
 
@@ -397,11 +382,8 @@
 	}
 
 	.cardTitle {
-		font-family: var(--fontMono);
 		font-size: var(--stepXs);
 		font-weight: 500;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
 		color: var(--accent);
 		margin-bottom: 1rem;
 		padding-bottom: 0.75rem;
@@ -446,7 +428,6 @@
 		height: 1.35rem;
 		border-radius: 50%;
 		border: 1px solid var(--border);
-		font-family: var(--fontMono);
 		font-size: 0.6875rem;
 		color: var(--accent);
 	}

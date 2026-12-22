@@ -2,53 +2,41 @@
    MSD Web Pros — design tokens & global styles
    ========================================================================== */
 
+/* Light and dark values sit side by side in light-dark(). The system setting
+   decides unless the visitor has picked a theme with the nav toggle. */
 :root {
-	/* --- brand palette ------------------------------------------------- */
-	/* Deep navy base, from the original MSD --deepBlue. */
-	--base900: #0b0e17;
-	--base800: #111626;
-	--base700: #182033;
-	--base600: #202a42;
-	--base500: #2e3a58;
+	color-scheme: light dark;
 
-	/* Cyan accent ramp, from the original oklch(80% 0.4 222). */
-	--brand700: #10455c;
-	--brand500: #0f9cc4;
-	--brand400: #22c3ee;
-	--brand300: #7bdcf7;
-
-	/* Violet, from the original oklch(35% 0.5 313). */
-	--violet400: #c06cf0;
-	--violet300: #dba6fa;
+	/* --- palette: paper or charcoal, ink, one bold blue ----------------- */
+	--blue: #2f46e8;
+	--blueDark: #1f30b8;
+	--blueTint: light-dark(#eef0ff, #24264a);
+	--ink: light-dark(#11142b, #f2f2f5);
 
 	/* --- semantic ------------------------------------------------------ */
-	--bg: var(--base900);
-	--bgElevated: var(--base800);
-	--surface: color-mix(in oklab, var(--base700) 86%, transparent);
-	--surfaceHover: color-mix(in oklab, var(--base600) 90%, transparent);
-	--border: color-mix(in oklab, white 10%, transparent);
-	--borderStrong: color-mix(in oklab, white 18%, transparent);
+	--bg: light-dark(#ffffff, #121214);
+	--bgAlt: light-dark(#f4f5fb, #19191d);
+	--surface: light-dark(#ffffff, #202026);
+	--border: light-dark(#e2e4f0, #2f2f38);
+	--borderStrong: light-dark(#c3c7de, #4a4a57);
 
-	--text: #eef1f6;
-	--textMuted: #a9b1c0;
-	--textFaint: #78808f;
+	--text: var(--ink);
+	--textMuted: light-dark(#4b506b, #bbbbc6);
+	--textFaint: light-dark(#666b86, #9797a5);
 
-	--accent: var(--brand400);
-	--accentStrong: var(--brand300);
-	--accentDim: var(--brand700);
-	--warm: var(--violet400);
-
-	--focusRing: var(--brand300);
+	--accent: light-dark(var(--blue), #98a5ff);
+	--accentStrong: light-dark(var(--blueDark), #b7c0ff);
+	--danger: light-dark(#b4232f, #ff8f98);
+	--focusRing: var(--accent);
 
 	/* --- type ---------------------------------------------------------- */
-	--fontDisplay: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-	--fontBody: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-	--fontMono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+	--fontDisplay: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+	--fontBody: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
 	/* Fluid type scale (clamped, 360px → 1400px viewports) */
-	--stepHero: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
-	--step4: clamp(2.1rem, 1.5rem + 2.8vw, 3.5rem);
-	--step3: clamp(1.65rem, 1.35rem + 1.5vw, 2.4rem);
+	--stepHero: clamp(2.75rem, 1.2rem + 6.4vw, 6rem);
+	--step4: clamp(2.3rem, 1.6rem + 3.2vw, 4rem);
+	--step3: clamp(1.75rem, 1.4rem + 1.7vw, 2.75rem);
 	--step2: clamp(1.3rem, 1.18rem + 0.6vw, 1.6rem);
 	--step1: clamp(1.075rem, 1.03rem + 0.22vw, 1.2rem);
 	--step0: 1rem;
@@ -61,24 +49,18 @@
 	--maxWidth: 76rem;
 	--maxText: 42rem;
 
-	--radiusSm: 0.5rem;
-	--radius: 0.875rem;
-	--radiusLg: 1.25rem;
-	--radiusPill: 999rem;
+	--radiusSm: 0.375rem;
+	--radius: 0.625rem;
+	--radiusLg: 0.875rem;
 
-	--shadowSm: 0 1px 2px rgb(0 0 0 / 0.4);
-	--shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
-	--shadowLg: 0 30px 60px -24px rgb(0 0 0 / 0.75);
+	--shadow: 0 12px 32px -18px rgb(17 20 43 / 0.25);
+	--shadowLg: 0 28px 60px -28px rgb(17 20 43 / 0.4);
 
 	--ease: cubic-bezier(0.22, 1, 0.36, 1);
-
-	/* Logo svg color hooks (the mark is drawn with currentColor) */
-	--logoColor: currentColor;
 }
 
 html {
 	background: var(--bg);
-	color-scheme: dark;
 }
 
 body {
@@ -88,7 +70,8 @@ body {
 	font-size: var(--step1);
 	line-height: 1.65;
 	font-synthesis-weight: none;
-	overflow-x: hidden;
+	/* clip, not hidden: hidden would break position: sticky */
+	overflow-x: clip;
 }
 
 /* --- shared primitives ------------------------------------------------- */
@@ -118,8 +101,9 @@ h2,
 h3,
 h4 {
 	font-family: var(--fontDisplay);
-	font-weight: 600;
-	line-height: 1.08;
+	font-weight: 700;
+	line-height: 1.04;
+	letter-spacing: -0.02em;
 }
 
 h1 {
@@ -134,25 +118,16 @@ h3 {
 	font-size: var(--step2);
 }
 
-/* Small uppercase label used above section headings */
+/* Short label above section headings */
 .eyebrow {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.6ch;
-	font-family: var(--fontMono);
+	display: inline-block;
+	padding: 0.3em 0.7em;
+	border-radius: var(--radiusSm);
+	background: var(--blueTint);
+	color: var(--accentStrong);
 	font-size: var(--stepXs);
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	color: var(--accent);
+	font-weight: 600;
 	margin-bottom: 1rem;
-}
-
-.eyebrow::before {
-	content: '';
-	width: 1.75rem;
-	height: 1px;
-	background: currentColor;
-	opacity: 0.7;
 }
 
 .lead {
@@ -181,52 +156,52 @@ a {
 	align-items: center;
 	justify-content: center;
 	gap: 0.6rem;
-	padding: 0.8em 1.5em;
-	border: 1px solid transparent;
-	border-radius: var(--radiusPill);
+	padding: 0.85em 1.5em;
+	border: 2px solid transparent;
+	border-radius: var(--radius);
 	font-family: var(--fontBody);
 	font-size: var(--stepSm);
-	font-weight: 600;
-	letter-spacing: 0.01em;
+	font-weight: 700;
 	text-decoration: none;
 	cursor: pointer;
 	transition:
 		background-color 0.25s var(--ease),
 		border-color 0.25s var(--ease),
 		color 0.25s var(--ease),
-		transform 0.25s var(--ease),
+		translate 0.25s var(--ease),
 		box-shadow 0.25s var(--ease);
 }
 
-.btn:hover {
-	transform: translateY(-2px);
-}
-
-.btn:active {
-	transform: translateY(0);
-}
-
 .btnPrimary {
-	background: linear-gradient(135deg, var(--brand400), var(--brand500));
-	color: #06131a;
-	box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--brand400) 70%, transparent);
+	background: var(--blue);
+	color: #fff;
 }
 
 .btnPrimary:hover {
-	background: linear-gradient(135deg, var(--brand300), var(--brand400));
-	box-shadow: 0 14px 32px -10px color-mix(in oklab, var(--brand400) 80%, transparent);
+	background: var(--blueDark);
+	translate: 0 -2px;
+	box-shadow: 0 12px 24px -12px var(--blue);
 }
 
 .btnGhost {
-	background: transparent;
-	border-color: var(--borderStrong);
-	color: var(--text);
+	border-color: var(--ink);
+	color: var(--ink);
 }
 
 .btnGhost:hover {
-	border-color: var(--accent);
-	color: var(--accentStrong);
-	background: color-mix(in oklab, var(--brand700) 22%, transparent);
+	background: var(--ink);
+	color: var(--bg);
+	translate: 0 -2px;
+}
+
+/* --- forced themes ------------------------------------------------------ */
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
 }
 
 /* --- cards ------------------------------------------------------------- */
@@ -236,6 +211,28 @@ a {
 	border: 1px solid var(--border);
 	border-radius: var(--radiusLg);
 	box-shadow: var(--shadow);
+}
+
+/* --- page furniture ---------------------------------------------------- */
+
+.pageHead {
+	padding-block: clamp(3rem, 1.5rem + 5vw, 6rem);
+	background: var(--bgAlt);
+	text-align: center;
+}
+
+.pageHead h1 {
+	font-size: var(--stepHero);
+	margin-bottom: 1.25rem;
+}
+
+.pageHead .lead {
+	margin-inline: auto;
+	max-width: 52ch;
+}
+
+.altSection {
+	background: var(--bgAlt);
 }
 
 /* --- utilities --------------------------------------------------------- */
@@ -259,8 +256,8 @@ a {
 	translate: -50% -120%;
 	z-index: 100;
 	padding: 0.75rem 1.25rem;
-	background: var(--accentStrong);
-	color: #06131a;
+	background: var(--ink);
+	color: var(--bg);
 	font-weight: 600;
 	border-radius: 0 0 var(--radius) var(--radius);
 	text-decoration: none;
@@ -272,7 +269,7 @@ a {
 }
 
 ::selection {
-	background: color-mix(in oklab, var(--brand400) 45%, transparent);
+	background: var(--blue);
 	color: #fff;
 }
 
@@ -296,28 +293,11 @@ a {
 		opacity: 0;
 		/* Starts below its resting place so there is real travel to watch as it
 		   fades in. Per-grid override via --revealShift. */
-		translate: 0 var(--revealShift, 100px);
+		translate: 0 var(--revealShift, 70px);
 	}
 	to {
 		opacity: 1;
 		translate: 0 0;
-	}
-}
-
-/* Drifts an element slowly against the scroll direction. */
-@keyframes driftUp {
-	to {
-		translate: 0 -2.5rem;
-	}
-}
-
-/* Pans an image through its frame as the card crosses the viewport. */
-@keyframes panThrough {
-	from {
-		translate: 0 -2.5%;
-	}
-	to {
-		translate: 0 2.5%;
 	}
 }
 
@@ -356,21 +336,23 @@ a {
 			animation-range: entry 16% cover 49%;
 		}
 
-		/* Only for grids that genuinely become 3 columns at this width. */
+		/* A four-across row arrives left to right. Each starts and finishes a
+		   little after its neighbour. Opt in only where the grid is four wide. */
 		@media (min-width: 68rem) {
-			.revealRow3 > *:nth-child(3n + 1) .reveal,
-			.revealRow3 > *:nth-child(3n + 1).reveal {
-				animation-range: entry 5% cover 34%;
+			.revealRow4 > *:nth-child(1).reveal {
+				animation-range: entry 5% cover 30%;
 			}
 
-			.revealRow3 > *:nth-child(3n + 2) .reveal,
-			.revealRow3 > *:nth-child(3n + 2).reveal {
-				animation-range: entry 26% cover 42%;
+			.revealRow4 > *:nth-child(2).reveal {
+				animation-range: entry 20% cover 36%;
 			}
 
-			.revealRow3 > *:nth-child(3n + 3) .reveal,
-			.revealRow3 > *:nth-child(3n + 3).reveal {
-				animation-range: entry 47% cover 50%;
+			.revealRow4 > *:nth-child(3).reveal {
+				animation-range: entry 35% cover 42%;
+			}
+
+			.revealRow4 > *:nth-child(4).reveal {
+				animation-range: entry 50% cover 48%;
 			}
 		}
 
@@ -391,35 +373,6 @@ a {
 				opacity: 1;
 				translate: none;
 			}
-		}
-
-		@media (min-width: 68rem) {
-			.revealFirstRowStatic > *:nth-child(-n + 3) .reveal,
-			.revealFirstRowStatic > *:nth-child(-n + 3).reveal {
-				animation: none;
-				opacity: 1;
-				translate: none;
-			}
-		}
-
-		/* Slow drift, tied to page scroll rather than the element's own entry. */
-		.drift {
-			animation-name: driftUp;
-			animation-duration: auto;
-			animation-timing-function: linear;
-			animation-fill-mode: both;
-			animation-timeline: scroll(root block);
-			animation-range: 0 70vh;
-		}
-
-		/* Image parallax inside a fixed frame. */
-		.panFrame img {
-			animation-name: panThrough;
-			animation-duration: auto;
-			animation-timing-function: linear;
-			animation-fill-mode: both;
-			animation-timeline: view();
-			animation-range: cover 0% cover 100%;
 		}
 	}
 }

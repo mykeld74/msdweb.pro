@@ -44,19 +44,20 @@
 
 	<div class="wrap base">
 		<p>&copy; {year} {site.name}, a {site.parent.name} company.</p>
-		<p class="mono">{site.location}</p>
+		<p>{site.location}</p>
 	</div>
 </footer>
 
 <style>
 	.footer {
 		margin-top: auto;
-		border-top: 1px solid var(--border);
-		background: linear-gradient(
-			180deg,
-			transparent,
-			color-mix(in oklab, var(--base800) 70%, transparent)
-		);
+		background: light-dark(#11142b, #0a0a0c);
+		color: #fff;
+		--textMuted: #c3c6dc;
+		--textFaint: #9498b5;
+		--accentStrong: #aab4ff;
+		--border: rgb(255 255 255 / 0.14);
+		--focusRing: #fff;
 		padding-top: clamp(3rem, 1.5rem + 4vw, 5rem);
 	}
 
@@ -71,7 +72,7 @@
 		align-items: center;
 		gap: 0.85rem;
 		text-decoration: none;
-		color: var(--text);
+		color: #fff;
 	}
 
 	.blurb {
@@ -88,11 +89,8 @@
 	}
 
 	.linkCols h2 {
-		font-family: var(--fontMono);
 		font-size: var(--stepXs);
 		font-weight: 500;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
 		color: var(--textFaint);
 		margin-bottom: 1rem;
 	}
@@ -126,12 +124,6 @@
 		border-top: 1px solid var(--border);
 		font-size: var(--stepXs);
 		color: var(--textFaint);
-	}
-
-	.mono {
-		font-family: var(--fontMono);
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 	}
 
 	@media (min-width: 46rem) {

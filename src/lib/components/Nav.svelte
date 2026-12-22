@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import Logo from './Logo.svelte';
+	import ThemeToggle from './ThemeToggle.svelte';
 	import { site } from '#lib/data/site';
 
 	const navItems = [
@@ -50,22 +51,25 @@
 			<a class="btn btnPrimary navCta" href={resolve('/contact')}>Start a project</a>
 		</nav>
 
-		<button
-			class="menuToggle"
-			type="button"
-			aria-expanded={menuOpen}
-			aria-controls="mobileNav"
-			onclick={() => (menuOpen = !menuOpen)}
-		>
-			<span class="srOnly">{menuOpen ? 'Close menu' : 'Open menu'}</span>
-			<svg viewBox="0 0 24 24" aria-hidden="true" class="menuIcon">
-				{#if menuOpen}
-					<path d="M6 6l12 12M18 6L6 18" />
-				{:else}
-					<path d="M4 7h16M4 12h16M4 17h16" />
-				{/if}
-			</svg>
-		</button>
+		<div class="tools">
+			<ThemeToggle />
+			<button
+				class="menuToggle"
+				type="button"
+				aria-expanded={menuOpen}
+				aria-controls="mobileNav"
+				onclick={() => (menuOpen = !menuOpen)}
+			>
+				<span class="srOnly">{menuOpen ? 'Close menu' : 'Open menu'}</span>
+				<svg viewBox="0 0 24 24" aria-hidden="true" class="menuIcon">
+					{#if menuOpen}
+						<path d="M6 6l12 12M18 6L6 18" />
+					{:else}
+						<path d="M4 7h16M4 12h16M4 17h16" />
+					{/if}
+				</svg>
+			</button>
+		</div>
 	</div>
 
 	<nav id="mobileNav" class="mobileNav" aria-label="Main" hidden={!menuOpen}>
@@ -95,7 +99,7 @@
 		position: sticky;
 		top: 0;
 		z-index: 50;
-		background: color-mix(in oklab, var(--base900) 72%, transparent);
+		background: color-mix(in srgb, var(--bg) 85%, transparent);
 		border-bottom: 1px solid transparent;
 		transition:
 			background-color 0.3s var(--ease),
@@ -111,7 +115,7 @@
 
 	.header.scrolled,
 	.header[data-open='true'] {
-		background: color-mix(in oklab, var(--base900) 92%, transparent);
+		background: color-mix(in srgb, var(--bg) 96%, transparent);
 		border-bottom-color: var(--border);
 	}
 
@@ -119,7 +123,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
+		gap: 1.5rem;
 		min-height: 4.5rem;
 	}
 
@@ -136,7 +140,13 @@
 		color: var(--accentStrong);
 	}
 
+	.tools {
+		display: flex;
+		gap: 0.5rem;
+	}
+
 	.desktopNav {
+		margin-left: auto;
 		display: none;
 		align-items: center;
 		gap: 2rem;

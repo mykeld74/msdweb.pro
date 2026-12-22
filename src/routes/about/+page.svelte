@@ -1,29 +1,23 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import Seo from '#lib/components/Seo.svelte';
-	import Logo from '#lib/components/Logo.svelte';
+	import CtaBand from '#lib/components/CtaBand.svelte';
 	import { skillGroups } from '#lib/data/services';
 	import { site } from '#lib/data/site';
 </script>
 
 <Seo
 	title="About"
-	description="MSD Web Pros is a web design and development studio in Lakewood, Colorado, building custom sites for small businesses, churches and nonprofits."
+	description="MSD Web Pros is a web design and development studio in Denver, Colorado, building custom sites for small businesses, churches and nonprofits."
 />
 
-<section class="section pageHead">
-	<div class="wrap headGrid">
-		<div>
-			<p class="eyebrow">About us</p>
-			<h1>MSD Web Pros</h1>
-			<p class="lead">
-				A small web studio in Lakewood, Colorado. We design and build custom sites for small
-				businesses, churches and nonprofits, and we stick around after launch.
-			</p>
-		</div>
-		<div class="portrait">
-			<Logo width={240} title="" />
-		</div>
+<section class="pageHead">
+	<div class="wrap">
+		<p class="eyebrow">About us</p>
+		<h1>A small studio, on purpose</h1>
+		<p class="lead">
+			MSD Web Pros designs and builds custom sites in Denver, Colorado for small businesses,
+			churches and nonprofits, and sticks around after launch.
+		</p>
 	</div>
 </section>
 
@@ -99,54 +93,12 @@
 	</div>
 </section>
 
-<section class="section altSection">
-	<div class="wrap">
-		<div class="ctaInner">
-			<h2>Think we'd work well together?</h2>
-			<p class="lead">
-				We take on a handful of projects at a time so each one gets proper attention. If you've got
-				something in mind, let's talk about it.
-			</p>
-			<div class="ctaActions">
-				<a class="btn btnPrimary" href={resolve('/contact')}>Start a project</a>
-				<a class="btn btnGhost" href={resolve('/work')}>See the work</a>
-			</div>
-		</div>
-	</div>
-</section>
+<CtaBand
+	title="Think we'd work well together?"
+	text="We take on a handful of projects at a time so each one gets proper attention. If you've got something in mind, let's talk."
+/>
 
 <style>
-	.pageHead {
-		padding-block: clamp(3rem, 1.5rem + 5vw, 5.5rem) 0;
-	}
-
-	.headGrid {
-		display: grid;
-		gap: 2.5rem;
-		align-items: center;
-	}
-
-	h1 {
-		font-size: var(--step4);
-		margin-bottom: 1.25rem;
-	}
-
-	.portrait {
-		justify-self: center;
-		max-width: 13rem;
-		filter: drop-shadow(0 20px 40px rgb(0 0 0 / 0.5));
-	}
-
-	@media (min-width: 50rem) {
-		.headGrid {
-			grid-template-columns: 1fr auto;
-		}
-
-		.portrait {
-			max-width: 15rem;
-		}
-	}
-
 	/* --- bio -------------------------------------------------------------- */
 	.bioGrid {
 		display: grid;
@@ -185,11 +137,8 @@
 	}
 
 	.cardTitle {
-		font-family: var(--fontMono);
 		font-size: var(--stepXs);
 		font-weight: 500;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
 		color: var(--accent);
 		margin-bottom: 1.25rem;
 		padding-bottom: 0.75rem;
@@ -205,8 +154,6 @@
 
 	.factCard dt {
 		font-size: var(--stepXs);
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
 		color: var(--textFaint);
 	}
 
@@ -224,8 +171,6 @@
 	.skillBlock h3 {
 		font-size: var(--stepXs);
 		font-family: var(--fontBody);
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
 		color: var(--textFaint);
 		margin-bottom: 0.2rem;
 	}
@@ -260,26 +205,5 @@
 		.bioGrid {
 			grid-template-columns: 1.6fr 0.95fr;
 		}
-	}
-
-	/* --- cta -------------------------------------------------------------- */
-	.altSection {
-		background: color-mix(in oklab, var(--base800) 55%, transparent);
-		border-block: 1px solid var(--border);
-	}
-
-	.ctaInner {
-		max-width: var(--maxText);
-	}
-
-	.ctaInner .lead {
-		margin-top: 1rem;
-	}
-
-	.ctaActions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 2rem;
 	}
 </style>

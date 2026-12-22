@@ -5,8 +5,8 @@ export const site = {
 	email: 'mike@bigbearded.dev',
 	tagline: 'Fast, custom-built websites for people who need one that actually works.',
 	description:
-		'MSD Web Pros builds fast, accessible, custom websites for small businesses, churches and nonprofits. Based in Lakewood, Colorado.',
-	location: 'Lakewood, Colorado',
+		'MSD Web Pros builds fast, accessible, custom websites for small businesses, churches and nonprofits. Based in Denver, Colorado.',
+	location: 'Denver, Colorado',
 	since: 2012,
 	/**
 	 * Longest unbroken client relationship (Westwoods Community Church),

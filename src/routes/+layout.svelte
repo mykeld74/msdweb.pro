@@ -3,7 +3,6 @@
 	import '#lib/styles/app.css';
 	import Nav from '#lib/components/Nav.svelte';
 	import Footer from '#lib/components/Footer.svelte';
-	import Ambient from '#lib/components/Ambient.svelte';
 	import { site } from '#lib/data/site';
 	import type { LayoutProps } from './$types';
 
@@ -18,7 +17,7 @@
 		url: site.url,
 		founder: { '@type': 'Person', name: site.owner },
 		parentOrganization: { '@type': 'Organization', ...site.parent },
-		address: { '@type': 'PostalAddress', addressLocality: 'Lakewood', addressRegion: 'CO' }
+		address: { '@type': 'PostalAddress', addressLocality: 'Denver', addressRegion: 'CO' }
 	};
 
 	// Split so the literal closing tag never appears in this file, which would
@@ -34,8 +33,6 @@
 
 <a class="skipLink" href="#main">Skip to content</a>
 
-<Ambient />
-
 <div class="shell">
 	<Nav />
 	<main id="main">
@@ -46,8 +43,6 @@
 
 <style>
 	.shell {
-		position: relative;
-		z-index: 1;
 		display: flex;
 		flex-direction: column;
 		min-height: 100svh;
